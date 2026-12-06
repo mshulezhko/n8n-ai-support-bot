@@ -1,0 +1,65 @@
+{
+  "name": "Genora Support – Error Handler",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "db0c7f18-e75c-4b5a-8888-50d2211bcfd0",
+      "name": "Error Trigger"
+    },
+    {
+      "parameters": {
+        "chatId": "-1005920019130",
+        "text": "=⚠️ Помилка в боті\nWorkflow: {{ $json.workflow.name }}\nНода: {{ $json.execution.lastNodeExecuted }}\nПомилка: {{ $json.execution.error.message }}\nДеталі: {{ $json.execution.url }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        224,
+        0
+      ],
+      "id": "4c8b0ca0-6ff3-4952-8e05-959b0e2818ac",
+      "name": "Send a text message",
+      "webhookId": "320398d3-88cd-400f-97f7-edc213ad7094",
+      "credentials": {
+        "telegramApi": {
+          "id": "vCWTRAWhsvTqUwHF",
+          "name": "Telegram account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Error Trigger": {
+      "main": [
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "a599e694-cf59-40df-8488-a3e688262d1e",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "da52e2e4690fca4926e743ed45c87512901beef3aecac8e36bb9e129d0ce4a3a"
+  },
+  "nodeGroups": [],
+  "id": "Uym9CnTs5zQSTaPt",
+  "tags": []
+}

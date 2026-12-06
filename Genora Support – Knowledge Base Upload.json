@@ -1,0 +1,136 @@
+{
+  "name": "Genora Support – Knowledge Base Upload",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "FormFile",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "File",
+              "fieldType": "file"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.7,
+      "position": [
+        -48,
+        0
+      ],
+      "id": "716468d6-af09-4a51-9002-4bbaa3693201",
+      "name": "On form submission",
+      "webhookId": "df099190-980e-47ca-aff6-4f8eb37d7824"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.embeddingsOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        128,
+        224
+      ],
+      "id": "0733e39d-5ecf-4524-b013-2a172055668a",
+      "name": "Embeddings OpenAI",
+      "credentials": {
+        "openAiApi": {
+          "id": "n9QVJdlxPeyVP1EU",
+          "name": "OpenAI account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "dataType": "binary",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.documentDefaultDataLoader",
+      "typeVersion": 1.1,
+      "position": [
+        352,
+        224
+      ],
+      "id": "3a12ecea-a2e1-414a-91d1-fa7a80996143",
+      "name": "Default Data Loader"
+    },
+    {
+      "parameters": {
+        "mode": "insert",
+        "tableName": {
+          "__rl": true,
+          "value": "documents",
+          "mode": "list",
+          "cachedResultName": "documents"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreSupabase",
+      "typeVersion": 1.4,
+      "position": [
+        224,
+        16
+      ],
+      "id": "c16f3fef-13f6-45c7-be82-f910f8e15026",
+      "name": "Supabase Vector Store",
+      "credentials": {
+        "supabaseApi": {
+          "id": "zLTpW4GMKN3fXT09",
+          "name": "Supabase account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Supabase Vector Store",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings OpenAI": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Supabase Vector Store",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Default Data Loader": {
+      "ai_document": [
+        [
+          {
+            "node": "Supabase Vector Store",
+            "type": "ai_document",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "d0755579-9766-479e-a0ad-2eb3f705a4f2",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "da52e2e4690fca4926e743ed45c87512901beef3aecac8e36bb9e129d0ce4a3a"
+  },
+  "nodeGroups": [],
+  "id": "aFzKPXuf1S2YfXMG",
+  "tags": []
+}
